@@ -1,0 +1,184 @@
+﻿Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  petitparser 7.0.2 (7.3.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+8 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing devotrade...                                          
+
+   info - The import of 'package:flutter/services.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\core\app_theme.dart:2:8 - unnecessary_import
+  error - The named parameter 'features' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'features' - lib\core\app_theme.dart:25:5 - undefined_named_parameter
+warning - The value of the local variable 'textTheme' isn't used. Try removing the variable or using it - lib\core\app_theme.dart:28:9 - unused_local_variable
+  error - The argument type 'CardTheme' can't be assigned to the parameter type 'CardThemeData?'.  - lib\core\app_theme.dart:69:16 - argument_type_not_assignable
+  error - The function 'convert' isn't defined. Try importing the library that defines 'convert', correcting the name to the name of an existing function, or defining a function named 'convert' - lib\core\crypto_utils.dart:7:5 - undefined_function
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - lib\core\formatters.dart:49:10 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - lib\core\formatters.dart:55:10 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - lib\core\formatters.dart:56:22 - prefer_interpolation_to_compose_strings
+  error - The method 'roundToDoublePrecision' isn't defined for the type 'double'. Try correcting the name to the name of an existing method, or defining a method named 'roundToDoublePrecision' - lib\core\formatters.dart:85:50 - undefined_method
+  error - The named parameter 'api' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:28:47 - missing_required_argument
+  error - The named parameter 's' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:28:47 - missing_required_argument
+  error - The named parameter 'db' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:29:47 - missing_required_argument
+  error - The named parameter 'api' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:31:26 - missing_required_argument
+  error - The named parameter 'db' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:31:26 - missing_required_argument
+  error - The named parameter 'settings' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:31:26 - missing_required_argument
+  error - The argument type 'InvalidType Function(BuildContext, SettingsController, TerminalController?, dynamic)' can't be assigned to the parameter type 'ProxyProviderBuilder<SettingsController, TerminalController>'.  - lib\main.dart:32:19 - argument_type_not_assignable
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\main.dart:32:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\main.dart:32:30 - unnecessary_underscores
+  error - The getter 'updateSettings' isn't defined for the type 'SettingsController'. Try importing the library that defines 'updateSettings', correcting the name to the name of an existing getter, or defining a getter or field named 'updateSettings' - lib\main.dart:32:40 - undefined_getter
+  error - Undefined name 'kAppName'. Try correcting the name to one that is defined, or defining the name - lib\main.dart:36:16 - undefined_identifier
+  error - The getter 'pinEnabled' isn't defined for the type 'SettingsController'. Try importing the library that defines 'pinEnabled', correcting the name to the name of an existing getter, or defining a getter or field named 'pinEnabled' - lib\main.dart:75:18 - undefined_getter
+  error - The getter 'pinUnlocked' isn't defined for the type 'SettingsController'. Try importing the library that defines 'pinUnlocked', correcting the name to the name of an existing getter, or defining a getter or field named 'pinUnlocked' - lib\main.dart:75:42 - undefined_getter
+  error - The named parameter 'onUnlocked' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:76:20 - missing_required_argument
+  error - The named parameter 'storedHash' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:76:20 - missing_required_argument
+  error - The named parameter 'verify' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:76:20 - missing_required_argument
+warning - The value of the local variable 'page' isn't used. Try removing the variable or using it - lib\main.dart:79:11 - unused_local_variable
+  error - The named parameter 'indicator' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'indicator' - lib\main.dart:86:9 - undefined_named_parameter
+  error - The named parameter 'animation' is required, but there's no corresponding argument. Try adding the required argument - lib\main.dart:86:26 - missing_required_argument
+  error - The argument type 'Text' can't be assigned to the parameter type 'String'.  - lib\main.dart:92:20 - argument_type_not_assignable
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\models\alert_signal.dart:58:28 - unnecessary_const
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\models\alert_signal.dart:90:54 - unnecessary_brace_in_string_interps
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\models\alert_signal.dart:91:50 - unnecessary_brace_in_string_interps
+  error - The method 'toStringAsFixed' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\models\alert_signal.dart:110:32 - unchecked_use_of_nullable_value
+  error - Methods can't be invoked in constant expressions - lib\models\app_settings.dart:38:18 - const_eval_method_invocation
+   info - The member '==' overrides an inherited member but isn't annotated with '@override'. Try adding the '@override' annotation - lib\models\candle.dart:52:17 - annotate_overrides
+   info - The parameter name 'o' doesn't match the name 'other' in the overridden method. Try changing the name to 'other' - lib\models\candle.dart:52:27 - avoid_renaming_method_parameters
+   info - The member 'hashCode' overrides an inherited member but isn't annotated with '@override'. Try adding the '@override' annotation - lib\models\candle.dart:60:11 - annotate_overrides
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\models\feed_status.dart:31:11 - unnecessary_null_comparison
+warning - Dead code. Try removing the code, or fixing the code before it so that it can be reached - lib\models\feed_status.dart:31:20 - dead_code
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\models\quant_snapshot.dart:36:22 - curly_braces_in_flow_control_structures
+   info - Function literals shouldn't be passed to 'forEach'. Try using a 'for' loop - lib\models\quant_snapshot.dart:47:13 - avoid_function_literals_in_foreach_calls
+  error - The method 'toUpperCase' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\models\quant_snapshot.dart:350:40 - unchecked_use_of_nullable_value
+   info - The 'if' statement could be replaced by a null-aware assignment. Try using the '??=' operator to conditionally assign a value - lib\models\trade_plan.dart:90:5 - prefer_conditional_assignment
+  error - The argument type 'double?' can't be assigned to the parameter type 'num'.  - lib\models\trade_plan.dart:129:33 - argument_type_not_assignable
+  error - The operator '+' can't be unconditionally invoked because the receiver can be 'null'. Try adding a null check to the target ('!') - lib\models\trade_plan.dart:130:25 - unchecked_use_of_nullable_value
+  error - The argument type 'double?' can't be assigned to the parameter type 'num'.  - lib\models\trade_plan.dart:130:27 - argument_type_not_assignable
+  error - The argument type 'double?' can't be assigned to the parameter type 'num'.  - lib\models\trade_plan.dart:135:33 - argument_type_not_assignable
+  error - The operator '-' can't be unconditionally invoked because the receiver can be 'null'. Try adding a null check to the target ('!') - lib\models\trade_plan.dart:136:25 - unchecked_use_of_nullable_value
+  error - The argument type 'double?' can't be assigned to the parameter type 'num'.  - lib\models\trade_plan.dart:136:27 - argument_type_not_assignable
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._db') to initialize the field - lib\providers\journal_controller.dart:12:9 - prefer_initializing_formals
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._api') to initialize the field - lib\providers\settings_controller.dart:13:9 - prefer_initializing_formals
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._s') to initialize the field - lib\providers\settings_controller.dart:14:9 - prefer_initializing_formals
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._api') to initialize the field - lib\providers\terminal_controller.dart:61:9 - prefer_initializing_formals
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._db') to initialize the field - lib\providers\terminal_controller.dart:62:9 - prefer_initializing_formals
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._settings') to initialize the field - lib\providers\terminal_controller.dart:63:9 - prefer_initializing_formals
+  error - The name 'SettingsController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'SettingsController' - lib\screens\alerts_screen.dart:103:32 - non_type_as_type_argument
+  error - The name 'SettingsController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'SettingsController' - lib\screens\alerts_screen.dart:105:32 - non_type_as_type_argument
+  error - The name 'SettingsController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'SettingsController' - lib\screens\alerts_screen.dart:107:32 - non_type_as_type_argument
+  error - The name 'SettingsController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'SettingsController' - lib\screens\alerts_screen.dart:109:32 - non_type_as_type_argument
+  error - Undefined name 'Clipboard'. Try correcting the name to one that is defined, or defining the name - lib\screens\alerts_screen.dart:112:17 - undefined_identifier
+  error - The method 'ClipboardData' isn't defined for the type '_AlertsScreenState'. Try correcting the name to the name of an existing method, or defining a method named 'ClipboardData' - lib\screens\alerts_screen.dart:112:35 - undefined_method
+  error - The named parameter 'duration' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'duration' - lib\screens\alerts_screen.dart:117:19 - undefined_named_parameter
+  error - The method 'toStringAsFixed' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\screens\alerts_screen.dart:297:35 - unchecked_use_of_nullable_value
+  error - The name 'SettingsController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'SettingsController' - lib\screens\alerts_screen.dart:315:35 - non_type_as_type_argument
+  error - Undefined name 'Clipboard'. Try correcting the name to one that is defined, or defining the name - lib\screens\alerts_screen.dart:319:21 - undefined_identifier
+  error - The method 'ClipboardData' isn't defined for the type '_AlertsScreenState'. Try correcting the name to the name of an existing method, or defining a method named 'ClipboardData' - lib\screens\alerts_screen.dart:319:39 - undefined_method
+  error - The named parameter 'duration' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'duration' - lib\screens\alerts_screen.dart:325:23 - undefined_named_parameter
+  error - Undefined class 'TradePlan'. Try changing the name to the name of an existing class, or creating a class with the name 'TradePlan' - lib\screens\alerts_screen.dart:363:56 - undefined_class
+   info - The import of 'package:flutter/services.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\screens\calculator_journal_screen.dart:2:8 - unnecessary_import
+warning - Unused import: '../../core/formatters.dart'. Try removing the import directive - lib\screens\calculator_journal_screen.dart:7:8 - unused_import
+warning - Unused import: '../../storage/local_db.dart'. Try removing the import directive - lib\screens\calculator_journal_screen.dart:13:8 - unused_import
+  error - The method 'toStringAsFixed' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\screens\calculator_journal_screen.dart:66:60 - unchecked_use_of_nullable_value
+  error - The method 'toStringAsFixed' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\screens\calculator_journal_screen.dart:67:45 - unchecked_use_of_nullable_value
+  error - The method 'toStringAsFixed' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\screens\calculator_journal_screen.dart:68:48 - unchecked_use_of_nullable_value
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\screens\calculator_journal_screen.dart:168:134 - unnecessary_brace_in_string_interps
+warning - The matched value type 'TerminalController' can never be equal to this constant of type 'int'. Try a constant of the same type as the matched value type - lib\screens\home_shell.dart:23:12 - constant_pattern_never_matches_value_type
+warning - The matched value type 'TerminalController' can never be equal to this constant of type 'int'. Try a constant of the same type as the matched value type - lib\screens\home_shell.dart:25:12 - constant_pattern_never_matches_value_type
+warning - The matched value type 'TerminalController' can never be equal to this constant of type 'int'. Try a constant of the same type as the matched value type - lib\screens\home_shell.dart:27:12 - constant_pattern_never_matches_value_type
+  error - The name 'build' is already defined. Try renaming one of the declarations - lib\screens\home_shell.dart:35:10 - duplicate_definition
+  error - The method '_TerminalScreen' isn't defined for the type '_TerminalTab'. Try correcting the name to the name of an existing method, or defining a method named '_TerminalScreen' - lib\screens\home_shell.dart:113:12 - undefined_method
+  error - The method '_AlertsScreen' isn't defined for the type '_AlertsTab'. Try correcting the name to the name of an existing method, or defining a method named '_AlertsScreen' - lib\screens\home_shell.dart:121:12 - undefined_method
+  error - The name '_CalculatorJournalScreen' isn't a class. Try correcting the name to match an existing class - lib\screens\home_shell.dart:129:18 - creation_with_non_type
+  error - The name '_SettingsScreen' isn't a class. Try correcting the name to match an existing class - lib\screens\home_shell.dart:137:18 - creation_with_non_type
+  error - The named parameter 'duration' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'duration' - lib\screens\settings_screen.dart:60:7 - undefined_named_parameter
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\screens\settings_screen.dart:131:11 - use_build_context_synchronously
+  error - The named parameter 'duration' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'duration' - lib\screens\settings_screen.dart:137:7 - undefined_named_parameter
+  error - Undefined name 'NotificationService'. Try correcting the name to one that is defined, or defining the name - lib\screens\settings_screen.dart:295:13 - undefined_identifier
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:307:44 - undefined_named_parameter
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:320:56 - undefined_named_parameter
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext - lib\screens\settings_screen.dart:328:36 - use_build_context_synchronously
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:338:49 - undefined_named_parameter
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:353:66 - undefined_named_parameter
+  error - The name 'LocalDb' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'LocalDb' - lib\screens\settings_screen.dart:382:43 - non_type_as_type_argument
+  error - Undefined name 'Clipboard'. Try correcting the name to one that is defined, or defining the name - lib\screens\settings_screen.dart:384:21 - undefined_identifier
+  error - The method 'ClipboardData' isn't defined for the type '_SettingsScreenState'. Try correcting the name to the name of an existing method, or defining a method named 'ClipboardData' - lib\screens\settings_screen.dart:384:39 - undefined_method
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:398:25 - undefined_named_parameter
+  error - The name 'LocalDb' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'LocalDb' - lib\screens\settings_screen.dart:406:43 - non_type_as_type_argument
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext - lib\screens\settings_screen.dart:411:40 - use_build_context_synchronously
+  error - The named parameter 'fontSize' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'fontSize' - lib\screens\settings_screen.dart:422:25 - undefined_named_parameter
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\settings_screen.dart:516:11 - deprecated_member_use
+  error - Undefined name 'Clipboard'. Try correcting the name to one that is defined, or defining the name - lib\screens\terminal_screen.dart:218:17 - undefined_identifier
+  error - The method 'ClipboardData' isn't defined for the type '_TerminalScreenState'. Try correcting the name to the name of an existing method, or defining a method named 'ClipboardData' - lib\screens\terminal_screen.dart:218:35 - undefined_method
+  error - The named parameter 'duration' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'duration' - lib\screens\terminal_screen.dart:223:19 - undefined_named_parameter
+  error - The name 'JournalController' isn't a type, so it can't be used as a type argument. Try correcting the name to an existing type, or defining a type named 'JournalController' - lib\screens\terminal_screen.dart:232:27 - non_type_as_type_argument
+  error - The named parameter 'timeout' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'timeout' - lib\services\api_client.dart:26:49 - undefined_named_parameter
+  error - The argument type 'String' can't be assigned to the parameter type 'int?'.  - lib\services\background_monitor.dart:24:18 - argument_type_not_assignable
+  error - The argument type 'String' can't be assigned to the parameter type 'NotificationIcon?'.  - lib\services\background_monitor.dart:27:25 - argument_type_not_assignable
+  error - The named parameter 'serviceId' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'serviceId' - lib\services\background_monitor.dart:47:45 - undefined_named_parameter
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\services\indicator_calc.dart:1:8 - unused_import
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\services\lot_calculator.dart:83:67 - unnecessary_brace_in_string_interps
+  error - The named parameter 'settings' is required, but there's no corresponding argument. Try adding the required argument - lib\services\notification_service.dart:22:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found. Try removing the extra positional arguments, or specifying the name for named arguments - lib\services\notification_service.dart:22:30 - extra_positional_arguments_could_be_named
+  error - A value of type 'Object' can't be returned from the method 'requestPermission' because it has a return type of 'Future<bool>' - lib\services\notification_service.dart:53:12 - return_of_invalid_type
+warning - Dead code. Try removing the code, or fixing the code before it so that it can be reached - lib\services\notification_service.dart:53:53 - dead_code
+warning - The left operand can't be null, so the right operand is never executed. Try removing the operator and the right operand - lib\services\notification_service.dart:53:56 - dead_null_aware_expression
+  error - The named parameter 'id' is required, but there's no corresponding argument. Try adding the required argument - lib\services\notification_service.dart:101:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 4 found. Try removing the extra positional arguments, or specifying the name for named arguments - lib\services\notification_service.dart:101:24 - extra_positional_arguments_could_be_named
+warning - The value of the field '_lastPinch' isn't used. Try removing the field, or using it - lib\widgets\candlestick_chart.dart:70:10 - unused_field
+warning - The value of the local variable 'dist' isn't used. Try removing the variable or using it - lib\widgets\candlestick_chart.dart:100:11 - unused_local_variable
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\widgets\candlestick_chart.dart:100:32 - unnecessary_null_comparison
+warning - Dead code. Try removing the code, or fixing the code before it so that it can be reached - lib\widgets\candlestick_chart.dart:100:43 - dead_code
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\widgets\candlestick_chart.dart:102:15 - unnecessary_null_comparison
+warning - Dead code. Try removing the code, or fixing the code before it so that it can be reached - lib\widgets\candlestick_chart.dart:102:24 - dead_code
+warning - The value of the local variable 'barsVisible' isn't used. Try removing the variable or using it - lib\widgets\candlestick_chart.dart:142:11 - unused_local_variable
+  error - The argument type 'void Function(DragDownDetails)' can't be assigned to the parameter type 'GestureDragStartCallback?'.  - lib\widgets\candlestick_chart.dart:176:25 - argument_type_not_assignable
+  error - The argument type 'void Function()' can't be assigned to the parameter type 'GestureLongPressEndCallback?'.  - lib\widgets\candlestick_chart.dart:183:29 - argument_type_not_assignable
+  error - The method 'fromLTWP' isn't defined for the type 'Rect'. Try correcting the name to the name of an existing method, or defining a method named 'fromLTWP' - lib\widgets\candlestick_chart.dart:346:16 - undefined_method
+  error - The method 'fromLTWP' isn't defined for the type 'Rect'. Try correcting the name to the name of an existing method, or defining a method named 'fromLTWP' - lib\widgets\candlestick_chart.dart:392:18 - undefined_method
+  error - The method 'min' isn't defined for the type 'double'. Try correcting the name to the name of an existing method, or defining a method named 'min' - lib\widgets\candlestick_chart.dart:470:34 - undefined_method
+  error - The method 'ParagraphBuilder' isn't defined for the type '_CandlePainter'. Try correcting the name to the name of an existing method, or defining a method named 'ParagraphBuilder' - lib\widgets\candlestick_chart.dart:482:15 - undefined_method
+  error - The static method or constructor 'build' isn't defined for the context type '_'. Try correcting the name to the name of an existing static method or constructor, or defining a static method or constructor named 'build' - lib\widgets\candlestick_chart.dart:492:10 - dot_shorthand_undefined_member
+  error - The argument type 'Rect' can't be assigned to the parameter type 'Offset'.  - lib\widgets\candlestick_chart.dart:499:29 - argument_type_not_assignable
+  error - The method 'ParagraphBuilder' isn't defined for the type '_CandlePainter'. Try correcting the name to the name of an existing method, or defining a method named 'ParagraphBuilder' - lib\widgets\candlestick_chart.dart:531:15 - undefined_method
+  error - The argument type 'Rect' can't be assigned to the parameter type 'Offset'.  - lib\widgets\candlestick_chart.dart:536:12 - argument_type_not_assignable
+  error - The method 'min' isn't defined for the type 'double'. Try correcting the name to the name of an existing method, or defining a method named 'min' - lib\widgets\candlestick_chart.dart:536:34 - undefined_method
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\widgets\gate_strip.dart:80:16 - unnecessary_brace_in_string_interps
+warning - Unused import: '../../core/formatters.dart'. Try removing the import directive - lib\widgets\journal_form_sheet.dart:5:8 - unused_import
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:22:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:24:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:26:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:28:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:32:17 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:34:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:36:35 - implicit_this_reference_in_initializer
+  error - The instance member 'widget' can't be accessed in an initializer. Try replacing the reference to the instance member with a different expression - lib\widgets\journal_form_sheet.dart:37:20 - implicit_this_reference_in_initializer
+  error - The named parameter 'isCounter' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'isCounter' - lib\widgets\pin_lock_screen.dart:99:19 - undefined_named_parameter
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\widgets\price_header.dart:93:26 - unnecessary_brace_in_string_interps
+  error - The method 'signedNum' isn't defined for the type 'PriceHeader'. Try correcting the name to the name of an existing method, or defining a method named 'signedNum' - lib\widgets\price_header.dart:107:34 - undefined_method
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - lib\widgets\price_header.dart:194:15 - prefer_interpolation_to_compose_strings
+  error - The method 'countdownText' isn't defined for the type 'PriceHeader'. Try correcting the name to the name of an existing method, or defining a method named 'countdownText' - lib\widgets\price_header.dart:239:11 - undefined_method
+warning - Unused import: '../models/quant_snapshot.dart'. Try removing the import directive - lib\widgets\signal_card.dart:5:8 - unused_import
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\widgets\signal_card.dart:160:90 - unnecessary_brace_in_string_interps
+  error - The method 'brokerCopyTextLocal' isn't defined for the type 'TradePlan'. Try correcting the name to the name of an existing method, or defining a method named 'brokerCopyTextLocal' - lib\widgets\signal_card.dart:181:32 - undefined_method
+  error - A value of type 'Widget' can't be returned from the function 'cell' because it has a return type of 'String' - lib\widgets\signal_card.dart:260:14 - return_of_invalid_type
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:271:9 - list_element_type_not_assignable
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:273:9 - list_element_type_not_assignable
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:276:9 - list_element_type_not_assignable
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:279:9 - list_element_type_not_assignable
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:282:9 - list_element_type_not_assignable
+  error - The element type 'String' can't be assigned to the list type 'Widget' - lib\widgets\signal_card.dart:285:9 - list_element_type_not_assignable
+  error - The name 'MyApp' isn't a class. Try correcting the name to match an existing class - test\widget_test.dart:16:35 - creation_with_non_type
+
+flutter : 161 issues found. (ran in 9.9s)
+At line:1 char:35
++ cd "C:\Users\Hype GLK\devotrade"; flutter analyze 2>&1 | Out-File ana ...
++                                   ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (161 issues found. (ran in 9.9s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

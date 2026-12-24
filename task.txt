@@ -1,0 +1,77 @@
+JANGAN lakukan fetch, curl, atau scan port localhost.
+Perbaiki dan sempurnakan aplikasi Flutter `C:\Users\Hype GLK\devotrade` secara menyeluruh agar: (1) candle bergerak terus mulus secara realtime di setiap tick, (2) semua notifikasi sinyal & status masuk langsung ke DALAM aplikasi (in-app banner + Android local notification, tanpa aplikasi eksternal), dan (3) UI Terminal terlihat tajam, rapi, bebas bug teks/overlap, dan ringan di Infinix X6532. Langsung edit file-file di `lib/`.
+
+## Referensi Endpoint & Format JSON Backend (SUDAH AKTIF)
+- Engine URL default: `https://devochat.go.altare.global/engine`
+  - Endpoint status/tick (`GET /`):
+    `{ "active_source": "OANDA:XAUUSD", "last_tick_age_sec": 0.61, "latest": { "symbol": "XAUUSD", "bid": 3618.17, "ask": 3618.45, "price": 3618.31, "spread": 0.28, "time": 1797865353 } }`
+    (`time` adalah unix epoch detik; selalu cek jika perlu konversi detik vs ms.)
+- Quant API URL default: `https://devochat.go.altare.global/quant`
+  - Endpoint alert (`GET /alerts/recent?limit=20`):
+    `{ "symbol": "XAUUSD", "alerts": [ ... ] }`
+  - Endpoint overlay (`GET /overlay/latest`):
+    `{ "symbol": "XAUUSD", "overlay": { ... } }`
+- Field JSON pada `overlay` dan tiap item di `alerts`:
+  `id`, `event` (`NEW_SIGNAL` | `HIT_TP1` | `HIT_TP2` | `HIT_SL` | `EXPIRED`), `status` (`ACTIVE` | `TP1_HIT` | `TP2_HIT` | `SL_HIT` | `EXPIRED`), `status_note`, `status_updated_at`, `tp1_notified`, `updated_at` (ISO UTC), `mode` (`scalping` | `intraday`), `decision` / `direction` (`BUY` | `SELL`), `confidence`, `setup_name`, `entry_zone` (`{min, max}`), `entry_ref`, `sl`, `tp1`, `tp2`, `bep_trigger`, `rr_tp1`, `rr_tp2`, `lot_calc` (`balance`, `risk_pct`, `risk_usd`, `sl_dist_usd`, `raw_lot`, `suggested_lot`, `note`), `supports`, `resistances`, `invalidation`, `reason`, `live_price`, `trigger`.
+- Endpoint analisa (`POST /analyze/xauusd`): dipakai tombol `Cek Setup` agar mengevaluasi ulang setup terhadap harga live terbaru.
+- Pertahankan URL default yang sudah ada di `lib/core/constants.dart`, pastikan tidak ada double-slash (`//`).
+
+## 1. Loop Data Realtime & Forming Candle Hidup (`lib/providers/terminal_controller.dart`)
+- Pisahkan 3 loop timer dengan guard anti-tumpuk (jangan mulai request baru kalau request sebelumnya belum selesai):
+  1. Tick loop cepat (tiap 500–700ms, timeout 3s): panggil endpoint status/tick Engine (`GET /`). Setiap tick masuk, langsung mutasi candle terakhir (forming candle) secara lokal:
+     - Hitung bucket waktu `time` sesuai timeframe aktif (`1m`, `5m`, `15m`, `1h`, `4h`).
+     - Jika tick masuk bucket baru, buat candle baru (`open = prev.close`, `high = max(open, bid)`, `low = min(open, bid)`, `close = bid`).
+     - Jika masih di bucket sama, update `close = bid`, `high = max(high, bid)`, `low = min(low, bid)`.
+  2. Candle sync loop (tiap 10–15 detik atau saat ganti timeframe): refetch array history candle dari server untuk menjaga akurasi OHLC historis, tanpa menimpa/memundurkan forming candle yang timestamp-nya lebih baru atau sama dengan candle terakhir dari server (pertahankan `high`/`low`/`close` terbaru dari tick live).
+  3. Overlay & Alerts loop (tiap 2.5–3 detik): panggil `/overlay/latest` dan `/alerts/recent?limit=20`.
+- Hitung status koneksi dari umur tick nyata (`lastTickReceivedAt` lokal, ditambah validasi `last_tick_age_sec`), BUKAN dari flag WebSocket:
+  - `LIVE` (hijau): tick diterima <= 4 detik lalu DAN `last_tick_age_sec` <= 10 detik
+  - `DELAY` (kuning): 4–15 detik lalu
+  - `OFFLINE` (merah): > 15 detik lalu atau request gagal.
+- Auto-connect saat app dibuka dan saat `AppLifecycleState.resumed`; auto-reconnect dengan backoff ringan bila gagal. Simpan `lastError` ringkas (mis. timeout / HTTP 502) agar muncul saat status di-tap.
+
+## 2. Animasi Candle Gerak Terus 60 FPS (`lib/widgets/candlestick_chart.dart`)
+- Penting: Jangan pasang `onPan*` dan `onScale*` bersamaan di `GestureDetector` (gunakan `onScaleStart`/`Update`/`End` saja agar tidak crash).
+- Tambahkan animasi interpolasi halus menggunakan `AnimationController` (durasi ~300–450ms, `Curves.easeOutCubic`) untuk `_displayPrice` (serta `_displayHigh` / `_displayLow` forming candle):
+  - Setiap kali tick baru mengubah harga, animasikan secara mulus dari nilai sebelumnya ke nilai baru.
+  - Kirim `Listenable` (mis. `Listenable.merge`) langsung ke `repaint` milik `CustomPainter` agar body candle terakhir, sumbu/wick, garis horizontal harga live, dan badge harga sumbu kanan bergerak mulus 60 FPS tanpa rebuild seluruh widget tree (ringan di Infinix X6532).
+- Tambahkan pulse dot tipis di ujung kanan garis harga live dan countdown penutupan candle (berdetak tiap 1 detik, mis. `00:42` untuk `1m`, `03:15` untuk `5m`) tepat di bawah badge harga live di sumbu kanan.
+- Tambahkan skeleton shimmer loading (pakai `AnimationController` + `LinearGradient`, tanpa package baru) saat candle masih kosong di loading awal.
+
+## 3. Notifikasi 100% Di Dalam Aplikasi (In-App Banner + Local Android Notification)
+- Jangan integrasikan Telegram/ntfy/aplikasi eksternal.
+- Di `terminal_controller.dart` / `journal_controller.dart` / service notifikasi yang sudah ada (`flutter_local_notifications`):
+  - Deduplikasi tiap alert dari `/alerts/recent?limit=20` menggunakan `id` unik (fallback: `${updated_at}_${mode}_${decision}_${event}`). Simpan maksimal 50 ID terakhir di `SharedPreferences`.
+  - Saat pertama kali aplikasi dijalankan (cache ID masih kosong), seed daftar ID yang sudah ada tanpa memicu spam notifikasi riwayat lama.
+  - Untuk setiap alert BARU (urutan dari lama ke baru jika datang lebih dari 1):
+    1. Hormati toggle notifikasi di tab Pengaturan.
+    2. Tampilkan notifikasi lokal Android (`flutter_local_notifications`) dengan judul jelas:
+       - `NEW_SIGNAL`: `XAUUSD BUY/SELL (SCALP/INTRADAY)`
+       - `HIT_TP1`: `XAUUSD TP1 Tercapai (Geser BEP)`
+       - `HIT_TP2`: `XAUUSD TP2 Tercapai`
+       - `HIT_SL`: `XAUUSD SL Tersentuh`
+       - `EXPIRED`: `XAUUSD Setup Expired`
+       - Body ringkas: `Entry ... | SL ... | TP1 ... | {status_note atau alasan singkat}`.
+    3. Tampilkan in-app floating banner premium di bagian atas layar (overlay/`AnimatedSlide`, tampil ~4 detik, bisa di-swipe tutup, dan jika di-tap langsung pindah ke tab Sinyal): aksen hijau untuk BUY/TP, merah untuk SELL/SL, kuning/abu untuk EXPIRED.
+    4. Sinkronkan daftar alert & perubahan status ke tab Sinyal (tampilkan badge status `ACTIVE`, `TP1 HIT`, `TP2 HIT`, `SL HIT`, `EXPIRED` beserta `status_note`).
+
+## 4. Fix Bug Teks, Chart Auto-Scale & UI Premium
+- Fix interpolasi string kartu sinyal: perbaiki bug yang sebelumnya mencetak literal `SL ($dist)` dan `${(p.slDistUsd ?? 0).toStringAsFixed(2)}` — pastikan tampil bersih sebagai angka, mis. label `SL` dan nilai `3647.00 (-$6.36)`.
+- Harga & header (`lib/widgets/price_header.dart`): pertahankan `SafeArea(bottom: false)`, tambahkan flash warna hijau/merah singkat saat `bid` naik/turun dengan `tabularFigures`, animated reload ring di kanan atas (berputar saat syncing, tetap bisa di-tap force refresh).
+- Deteksi & tampilan sinyal basi (`lib/widgets/candlestick_chart.dart`):
+  - Anggap overlay tidak aktif jika `status` in (`SL_HIT`, `TP2_HIT`, `EXPIRED`), atau (jika status kosong) umur > 15 menit (scalp) / > 60 menit (intraday) atau harga live sudah melewati `SL`/`TP2`.
+  - Auto-scale sumbu Y harus fokus pada candle yang terlihat (+ padding 8% atas/bawah). JANGAN paksa sumbu Y melebar untuk memuat `SL`/`TP`/`ENTRY` yang sudah tidak aktif atau terpaut > $15 dari harga live agar candlestick tetap besar dan proporsional.
+  - Gambar garis sinyal yang tidak aktif (`SL_HIT`/`TP2_HIT`/`EXPIRED`) secara redup & putus-putus (atau sembunyikan bila jauh di luar rentang), agar chart tetap bersih.
+- Anti-collision label sumbu kanan:
+  - Beri padding atas/bawah di area plot supaya angka paling atas tidak mepet tombol `Indikator` dan angka paling bawah tidak terpotong.
+  - Cegah tabrakan antar badge (`ENTRY`, `BEP`, `TP1`, `TP2`, `SL`, `R`, `S`) dengan menggeser posisi Y badge secara minimal saat jaraknya < tinggi badge.
+  - Tingkatkan kontras badge `R` dan `S` (teks putih tegas di atas background solid merah/hijau gelap).
+  - Tampilkan harga singkat di label garis (contoh: `SL 3647.00`).
+- Kartu sinyal bawah collapsible (`lib/screens/terminal_screen.dart`):
+  - Default ringkas 1 baris agar area chart luas: badge `BUY`/`SELL` + badge status (`ACTIVE`/`TP1 HIT`/`TP2 HIT`/`SL HIT`/`EXPIRED`), nama setup, confidence %, entry singkat, dan ikon chevron.
+  - Saat di-tap, panel membesar menampilkan detail `Entry Zone`, `SL`, `TP1`, `TP2`, `BEP`, `Lot Saran`, `Invalidasi`, `Alasan`, serta tombol `Copy MT4/MT5`, `Draw`, `Jurnal`.
+  - Jangan tampilkan klaim `R:R` dari teks LLM bila bertentangan dengan hasil hitung lokal (`rr_tp1` / `rr_tp2`).
+
+## 5. Verifikasi Akhir
+- Jalankan `flutter analyze` dan pastikan hasilnya `No issues found!` (0 error, 0 warning, 0 info).
+- Laporkan ringkasan file yang diubah secara singkat.

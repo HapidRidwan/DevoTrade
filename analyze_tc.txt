@@ -1,0 +1,13 @@
+﻿
+Analyzing devotrade...                                          
+warning - The declaration '_actionBtn' isn't referenced. Try removing the declaration of '_actionBtn' - 
+lib\screens\alerts_screen.dart:711:10 - unused_element
+warning - The declaration '_actionBtn' isn't referenced. Try removing the declaration of '_actionBtn' - 
+lib\screens\alerts_screen.dart:711:10 - unused_element
+  error - The name '_actionBtn' is already defined. Try renaming one of the declarations - 
+lib\screens\alerts_screen.dart:766:10 - duplicate_definition
+  error - The name '_actionBtn' is already defined. Try renaming one of the declarations - 
+lib\screens\alerts_screen.dart:766:10 - duplicate_definition
+6 issues found. (ran in 16.7s)
+
+

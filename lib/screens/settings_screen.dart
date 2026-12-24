@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/app_theme.dart';
-import '../../core/constants.dart';
-import '../../models/app_settings.dart';
-import '../../providers/journal_controller.dart';
-import '../../providers/settings_controller.dart';
-import '../../providers/terminal_controller.dart';
-import '../../services/notification_service.dart';
-import '../../widgets/skeleton_shimmer.dart';
+import '../core/app_theme.dart';
+import '../core/constants.dart';
+import '../models/app_settings.dart';
+import '../providers/journal_controller.dart';
+import '../providers/settings_controller.dart';
+import '../providers/terminal_controller.dart';
+import '../services/notification_service.dart';
+import '../widgets/skeleton_shimmer.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -441,9 +441,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           _toggle(
                             'Notifikasi Sinyal Otomatis',
                             s.notifySignals,
-                            () => sc.update(
-                              s.copyWith(notifySignals: !s.notifySignals),
-                            ),
+                            () async {
+                              final next =
+                                  s.copyWith(notifySignals: !s.notifySignals);
+                              await sc.update(next);
+                              if (next.notifySignals) {
+                                await NotificationService()
+                                    .requestPermission();
+                              }
+                              if (mounted) {
+                                context
+                                    .read<TerminalController>()
+                                    .applySettings(next);
+                              }
+                            },
                           ),
                           Builder(
                             builder: (ctx) {
@@ -456,7 +467,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 children: [
                                   const Divider(height: 1, color: kBorder),
                                   _toggle(
-                                    'Hanya Setup Grade A+ / A',
+                                    'Hanya Setup Grade A+ / A / B+',
                                     term.onlyHighGradeNotif,
                                     () => term.setNotifFilters(
                                       onlyHighGrade: !term.onlyHighGradeNotif,
@@ -473,7 +484,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   const Padding(
                                     padding: EdgeInsets.only(bottom: 4),
                                     child: Text(
-                                      'Filter A+ / A menahan sinyal grade rendah dari push notifikasi.',
+                                      'Filter ini menahan grade di bawah B+; sinyal scalping B+ tetap dinotifikasi.',
                                       style: TextStyle(
                                         color: kMuted,
                                         fontSize: 10,
@@ -489,11 +500,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           _toggle(
                             'Mode Pemantau Latar Belakang',
                             s.backgroundMonitor,
-                            () => sc.update(
-                              s.copyWith(
+                            () async {
+                              final next = s.copyWith(
                                 backgroundMonitor: !s.backgroundMonitor,
-                              ),
-                            ),
+                              );
+                              await sc.update(next);
+                              if (next.backgroundMonitor) {
+                                await NotificationService()
+                                    .requestPermission();
+                              }
+                              if (mounted) {
+                                context
+                                    .read<TerminalController>()
+                                    .applySettings(next);
+                              }
+                            },
                           ),
                           const SizedBox(height: 4),
                           const Text(

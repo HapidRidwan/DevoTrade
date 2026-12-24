@@ -14,6 +14,7 @@ import '../models/feed_status.dart';
 import '../models/quant_snapshot.dart';
 import '../models/trade_plan.dart';
 import '../services/api_client.dart';
+import '../services/background_monitor.dart';
 import '../services/indicator_calc.dart';
 import '../services/notification_service.dart';
 import '../storage/local_db.dart';
@@ -76,7 +77,7 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
   final Map<String, ({String sig, ChartOverlayBundle bundle})> _localOverlayCache = {};
   final Map<String, int> _lastDrawingsMs = {};
   bool _drawingsInFlight = false;
-  bool onlyHighGradeNotif = true;
+  bool onlyHighGradeNotif = false;
   bool notifyLifecycle = true;
 
   // Overlay / alerts / analysis
@@ -174,7 +175,7 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {}
     try {
       final prefs = await SharedPreferences.getInstance();
-      onlyHighGradeNotif = prefs.getBool(_prefOnlyHighGrade) ?? true;
+      onlyHighGradeNotif = prefs.getBool(_prefOnlyHighGrade) ?? false;
       notifyLifecycle = prefs.getBool(_prefNotifyLifecycle) ?? true;
     } catch (_) {}
     _settingsLoaded = true;
@@ -200,7 +201,11 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
 
   ChartOverlayBundle? overlayBundleFor(String tf) {
     final server = _overlayBundles[tf];
-    if (server != null && !server.isEmpty) return server;
+    final serverAgeMs =
+        DateTime.now().millisecondsSinceEpoch - (_lastDrawingsMs[tf] ?? 0);
+    if (server != null && !server.isEmpty && serverAgeMs < 25000) {
+      return server;
+    }
     final bars = _candles[tf];
     if (bars == null || bars.isEmpty) return server;
     final px = livePrice ?? bars.last.close;
@@ -250,6 +255,13 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
         s.quantUrl != _settings.quantUrl;
     _settings = s;
     _notify();
+    // Foreground service native adalah jalur notifikasi saat aplikasi
+    // ditutup; nyalakan/matikan mengikuti toggle pengguna saat itu juga.
+    if (s.backgroundMonitor && s.notifySignals) {
+      unawaited(BackgroundMonitor.start());
+    } else {
+      unawaited(BackgroundMonitor.stop());
+    }
     if (!_running) return;
     if (urlsChanged) {
       forceReconnect();
@@ -273,11 +285,10 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
       _watchdogTimer = null;
       _overlayTimer?.cancel();
       _overlayTimer = null;
-      if (_settings.backgroundMonitor) {
-        _overlayTimer = Timer.periodic(
-          const Duration(seconds: 10),
-          (_) => unawaited(_pollOverlayAndAlerts()),
-        );
+      // Notifikasi latar belakang ditangani foreground service native
+      // (AlertPollService), bukan timer isolate UI yang bisa dibunuh OEM.
+      if (_settings.backgroundMonitor && _settings.notifySignals) {
+        unawaited(BackgroundMonitor.start());
       }
       return;
     }
@@ -695,6 +706,9 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _pollOverlayAndAlerts() async {
     if (_disposed || !_running || _overlayInFlight) return;
+    unawaited(SharedPreferences.getInstance().then((p) => p.setInt(
+        'ui_foreground_until',
+        DateTime.now().millisecondsSinceEpoch + 20000)));
     _overlayInFlight = true;
     var changed = false;
 
@@ -773,19 +787,20 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
     fresh.sort((a, b) => a.updatedAtMs.compareTo(b.updatedAtMs));
 
     for (final a in fresh) {
-      _rememberSeenKey(a.dedupeKey);
-      if (!_settings.notifySignals || !_shouldNotifyAlert(a)) continue;
-
-      final notifId = a.dedupeKey.hashCode & 0x7FFFFFFF;
-      unawaited(_notifs.showSignal(
-        id: notifId,
-        title: a.notifTitle,
-        body: a.notifBody,
-        payload: {'tab': 1, 'id': a.alertId ?? '', 'event': a.event ?? ''},
-      ));
-      if (!_bannerStream.isClosed) {
-        _bannerStream.add(a);
+      if (_settings.notifySignals && _shouldNotifyAlert(a)) {
+        final notifId = a.dedupeKey.hashCode & 0x7FFFFFFF;
+        await _notifs.showSignal(
+          id: notifId,
+          title: a.notifTitle,
+          body: a.notifBody,
+          payload: {'tab': 1, 'id': a.alertId ?? '', 'event': a.event ?? ''},
+        );
+        if (!_bannerStream.isClosed) {
+          _bannerStream.add(a);
+        }
       }
+      // Ditandai terlihat SETELAH keputusan & percobaan tampil siklus ini.
+      _rememberSeenKey(a.dedupeKey);
     }
 
     _seenSeeded = true;
@@ -828,11 +843,12 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
   bool _shouldNotifyAlert(AlertSignal a) {
     final st = (a.normalizedStatus ?? 'ACTIVE').toUpperCase();
     if (st == 'SUPERSEDED' || st == 'DIGANTI') return false;
+    if ((a.event ?? '').toUpperCase() == 'MOMENTUM') return true;
     if (st == 'ACTIVE') {
       if (!a.actionable) return false;
       if (onlyHighGradeNotif) {
         final g = a.gradeBadge?.toUpperCase();
-        if (g != 'A+' && g != 'A') return false;
+        if (g != 'A+' && g != 'A' && g != 'B+') return false;
       }
       return true;
     }
@@ -843,12 +859,12 @@ class TerminalController extends ChangeNotifier with WidgetsBindingObserver {
     if (_disposed || !_running || _drawingsInFlight) return;
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     final lastMs = _lastDrawingsMs[tf] ?? 0;
-    if (!force && nowMs - lastMs < 15000) return;
+    if (!force && nowMs - lastMs < 4000) return;
     _drawingsInFlight = true;
-    _lastDrawingsMs[tf] = nowMs;
     try {
       final bundle = await _api.drawings(_settings.quantUrl, tf, limit: 160);
       if (_disposed || bundle == null || bundle.isEmpty) return;
+      _lastDrawingsMs[tf] = DateTime.now().millisecondsSinceEpoch;
       _overlayBundles[tf] = bundle;
       _notify();
     } catch (_) {

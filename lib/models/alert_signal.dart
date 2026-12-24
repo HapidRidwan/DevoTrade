@@ -373,9 +373,9 @@ class AlertSignal {
   String? get gradeBadge {
     if (plan.isWait || qualityGrade == 'NO_TRADE') return null;
     final qg = qualityGrade?.trim().toUpperCase();
-    if (qg == 'A+' || qg == 'A') return qg;
+    if (qg == 'A+' || qg == 'A' || qg == 'B+') return qg;
     final g = grade?.trim().toUpperCase();
-    if (g == 'A+' || g == 'A') return g;
+    if (g == 'A+' || g == 'A' || g == 'B+') return g;
     final c = normalizedConfidence;
     if (c == null) return null;
     if (c >= 0.85) return 'A+';
@@ -391,6 +391,7 @@ class AlertSignal {
         st == 'BEP_HIT' ||
         st == 'EXPIRED' ||
         st == 'SUPERSEDED' ||
+        st == 'MOMENTUM' ||
         st == 'DIGANTI') {
       return false;
     }
@@ -455,6 +456,9 @@ class AlertSignal {
 
   String get notifTitle {
     final dir = (plan.decision ?? '').trim().toUpperCase();
+    if ((event ?? '').toUpperCase() == 'MOMENTUM') {
+      return 'XAUUSD Momentum $dir — Pantau Entry';
+    }
     final tag = _modeTag.isEmpty ? '' : ' ($_modeTag)';
     final g = gradeBadge != null ? ' [$gradeBadge]' : '';
     switch (normalizedStatus) {

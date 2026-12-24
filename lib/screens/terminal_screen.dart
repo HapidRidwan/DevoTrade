@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/app_theme.dart';
-import '../../core/constants.dart';
-import '../../core/formatters.dart';
-import '../../providers/terminal_controller.dart';
-import '../../providers/settings_controller.dart';
-import '../../providers/journal_controller.dart';
-import '../../widgets/price_header.dart';
-import '../../widgets/candlestick_chart.dart';
-import '../../widgets/gate_strip.dart';
-import '../../widgets/journal_form_sheet.dart';
-import '../../models/alert_signal.dart';
-import '../../widgets/chart_overlay_painter.dart';
-import '../../widgets/quant_ask_sheet.dart';
-import '../../widgets/signal_card.dart';
+import '../core/app_theme.dart';
+import '../core/constants.dart';
+import '../core/formatters.dart';
+import '../providers/terminal_controller.dart';
+import '../providers/settings_controller.dart';
+import '../providers/journal_controller.dart';
+import '../widgets/price_header.dart';
+import '../widgets/candlestick_chart.dart';
+import '../widgets/gate_strip.dart';
+import '../widgets/journal_form_sheet.dart';
+import '../models/alert_signal.dart';
+import '../widgets/chart_overlay_painter.dart';
+import '../widgets/quant_ask_sheet.dart';
+import '../widgets/signal_card.dart';
 
 class TerminalScreen extends StatefulWidget {
   final VoidCallback? onOpenSettings;

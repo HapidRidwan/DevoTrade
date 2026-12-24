@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/app_theme.dart';
-import '../../core/constants.dart';
-import '../../models/app_settings.dart';
-import '../../models/journal_entry.dart';
-import '../../providers/journal_controller.dart';
-import '../../providers/settings_controller.dart';
-import '../../providers/terminal_controller.dart';
-import '../../services/lot_calculator.dart';
+import '../core/app_theme.dart';
+import '../core/constants.dart';
+import '../models/app_settings.dart';
+import '../models/journal_entry.dart';
+import '../providers/journal_controller.dart';
+import '../providers/settings_controller.dart';
+import '../providers/terminal_controller.dart';
+import '../services/lot_calculator.dart';
 import '../widgets/journal_form_sheet.dart';
 import '../widgets/skeleton_shimmer.dart';
 

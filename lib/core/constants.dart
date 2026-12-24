@@ -37,7 +37,7 @@ class Cfg {
   static const double staleAgeSec = 15;
 
   // Alerts dedup cache
-  static const int maxSeenAlertIds = 50;
+  static const int maxSeenAlertIds = 300;
 
   // Notification ids / channels
   static const String channelSignal = 'devotrade_signals_v2';

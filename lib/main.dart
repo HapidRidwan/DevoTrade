@@ -46,6 +46,8 @@ class _BootstrapGate extends StatefulWidget {
 }
 
 class _BootstrapGateState extends State<_BootstrapGate> {
+  bool _applied = false;
+
   @override
   Widget build(BuildContext context) {
     final sc = context.watch<SettingsController>();
@@ -57,10 +59,14 @@ class _BootstrapGateState extends State<_BootstrapGate> {
         ),
       );
     }
-    // One-shot: push settings into the terminal controller.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<TerminalController>().applySettings(sc.settings);
-    });
+    if (!_applied) {
+      _applied = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          context.read<TerminalController>().applySettings(sc.settings);
+        }
+      });
+    }
     return const HomeShell();
   }
 }

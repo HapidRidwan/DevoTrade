@@ -163,10 +163,12 @@ class ApiClient {
     return AlertSignal.parseLatestResponse(j);
   }
 
-  /// `GET {quant}/alerts/recent?limit=..`
+  /// `GET {quant}/alerts/recent?limit=..&dedupe=false`
+  /// dedupe=false wajib: tanpa itu server mengelompokkan per sinyal dan
+  /// event lifecycle/momentum tidak terlihat sebagai item baru.
   Future<List<AlertSignal>> alertsRecent(String quantUrl, int limit) async {
-    final j =
-        await _getJson(_join(quantUrl, '/alerts/recent?limit=$limit'),
+    final j = await _getJson(
+        _join(quantUrl, '/alerts/recent?limit=$limit&dedupe=false'),
             timeout: const Duration(seconds: 6));
     return AlertSignal.parseRecentList(j);
   }
@@ -248,6 +250,18 @@ class ApiClient {
       throw const HttpException('Malformed ask-quant response');
     }
     return QuantAskResponse.fromJson(Map<String, dynamic>.from(decoded));
+  }
+
+  /// `GET {quant}/news/upcoming` — kalender berita USD mendatang.
+  Future<Map<String, dynamic>> newsUpcoming(String quantUrl) async {
+    return _getJson(_join(quantUrl, '/news/upcoming'),
+        timeout: const Duration(seconds: 10));
+  }
+
+  /// `GET {quant}/news/analysis` — analisis AI arah dampak berita ke XAUUSD.
+  Future<Map<String, dynamic>> newsAnalysis(String quantUrl) async {
+    return _getJson(_join(quantUrl, '/news/analysis'),
+        timeout: const Duration(seconds: 60));
   }
 
   void dispose() => _client.close();

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/app_theme.dart';
-import '../../models/journal_entry.dart';
-import '../../providers/journal_controller.dart';
+import '../core/app_theme.dart';
+import '../models/journal_entry.dart';
+import '../providers/journal_controller.dart';
 
 /// Modal form to add/edit a journal trade. Pushed as full-screen route.
 class JournalFormSheet extends StatefulWidget {

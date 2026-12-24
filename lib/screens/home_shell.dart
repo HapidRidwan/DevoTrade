@@ -6,6 +6,7 @@ import '../providers/settings_controller.dart';
 import '../providers/terminal_controller.dart';
 import '../screens/alerts_screen.dart';
 import '../screens/calculator_journal_screen.dart';
+import '../screens/news_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/terminal_screen.dart';
 import '../services/notification_service.dart';
@@ -63,34 +64,37 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Widget _buildBody() {
-    switch (_tab) {
-      case 0:
-        return TerminalScreen(
-          onOpenSettings: () => setState(() => _tab = 3),
-        );
-      case 1:
-        return AlertsScreen(
+    // IndexedStack: state chart/scroll tidak hilang saat pindah tab.
+    return IndexedStack(
+      index: _tab,
+      children: [
+        TerminalScreen(
+          onOpenSettings: () => setState(() => _tab = 4),
+        ),
+        AlertsScreen(
           onJumpToTerminal: () => setState(() => _tab = 0),
-        );
-      case 2:
-        return const CalculatorJournalScreen();
-      default:
-        return const SettingsScreen();
-    }
+        ),
+        const CalculatorJournalScreen(),
+        const NewsScreen(),
+        const SettingsScreen(),
+      ],
+    );
   }
 
   Widget _bottomBar() {
-    const labels = ['Terminal', 'Sinyal', 'Kalkulator', 'Pengaturan'];
+    const labels = ['Terminal', 'Sinyal', 'Kalkulator', 'News', 'Pengaturan'];
     const icons = [
       Icons.candlestick_chart_outlined,
       Icons.notifications_outlined,
       Icons.calculate_outlined,
+      Icons.newspaper_outlined,
       Icons.settings_outlined,
     ];
     const activeIcons = [
       Icons.candlestick_chart,
       Icons.notifications,
       Icons.calculate,
+      Icons.newspaper,
       Icons.settings,
     ];
     return Container(
@@ -106,7 +110,7 @@ class _HomeShellState extends State<HomeShell> {
           height: 54,
           child: Row(
             children: [
-              for (var i = 0; i < 4; i++)
+              for (var i = 0; i < 5; i++)
                 Expanded(
                   child: _navBtn(i, labels[i], icons[i], activeIcons[i]),
                 ),
